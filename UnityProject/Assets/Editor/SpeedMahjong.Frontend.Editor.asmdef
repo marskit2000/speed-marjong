@@ -1,0 +1,22 @@
+{
+  "name": "SpeedMahjong.Frontend.Editor",
+  "rootNamespace": "SpeedMahjong.Frontend.Editor",
+  "references": [
+    "SpeedMahjong.Core",
+    "SpeedMahjong.Unity",
+    "SpeedMahjong.Frontend",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

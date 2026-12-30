@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 795e80ce33600412d93edde8251cd822, type: 3}
+  m_Name: TableTheme_JadeGold
+  m_EditorClassIdentifier: SpeedMahjong.Frontend::SpeedMahjong.Frontend.TableThemeSO
+  FeltBackground: {fileID: 21300000, guid: 53757cd2af5034d3f9b3ea62c275e167, type: 3}
+  RoundedRectSprite: {fileID: 21300000, guid: 1617b7dc629d947f48b9bc309f8ef6ea, type: 3}
+  RoundedBorderSprite: {fileID: 21300000, guid: 749bcce9279c6452dbf42702fc72eb30, type: 3}
+  CircleSprite: {fileID: 21300000, guid: 37330307bf08b455a943f3fa25ab926a, type: 3}
+  ButtonSprite: {fileID: 21300000, guid: 4ebc9d27e445c41dcad2f9b859b1d4cf, type: 3}
+  PrimaryFont: {fileID: 11400000, guid: 4dc3a528f85cb4bc28cf63060b4ba196, type: 2}
+  CameraBackdrop: {r: 0.035, g: 0.063, b: 0.078, a: 1}
+  FeltTint: {r: 1, g: 1, b: 1, a: 1}
+  PanelDark: {r: 0.027, g: 0.09, b: 0.071, a: 0.9}
+  PanelDockTop: {r: 0.024, g: 0.09, b: 0.067, a: 0.95}
+  DiscardArenaBg: {r: 0.024, g: 0.102, b: 0.075, a: 0.44}
+  ModalCardBg: {r: 0.055, g: 0.175, b: 0.135, a: 0.98}
+  ModalBackdrop: {r: 0.012, g: 0.039, b: 0.031, a: 0.8}
+  CompassHubBg: {r: 0.035, g: 0.155, b: 0.118, a: 0.96}
+  GoldAccent: {r: 0.961, g: 0.784, b: 0.357, a: 1}
+  GoldBorderSubtle: {r: 0.961, g: 0.784, b: 0.357, a: 0.32}
+  GoldBorderStrong: {r: 0.961, g: 0.784, b: 0.357, a: 0.85}
+  BonusPillBg: {r: 0.961, g: 0.62, b: 0.043, a: 0.2}
+  MeldGroupBg: {r: 0.961, g: 0.784, b: 0.357, a: 0.16}
+  TextPrimary: {r: 0.961, g: 0.969, b: 0.957, a: 1}
+  TextMuted: {r: 0.667, g: 0.788, b: 0.737, a: 1}
+  TextWarn: {r: 0.988, g: 0.647, b: 0.647, a: 1}
+  TextPositive: {r: 0.431, g: 0.906, b: 0.718, a: 1}
+  TextDarkOnGold: {r: 0.11, g: 0.075, b: 0.016, a: 1}
+  DealerWindBg: {r: 0.863, g: 0.149, b: 0.149, a: 1}
+  DefaultWindBg: {r: 0.122, g: 0.161, b: 0.216, a: 1}
+  BtnPrimaryBg: {r: 0.945, g: 0.62, b: 0.043, a: 1}
+  BtnWinBg: {r: 0.863, g: 0.149, b: 0.149, a: 1}
+  BtnPungBg: {r: 0.055, g: 0.647, b: 0.914, a: 1}
+  BtnChowBg: {r: 0.063, g: 0.725, b: 0.506, a: 1}
+  BtnSecondaryBg: {r: 0.12, g: 0.24, b: 0.2, a: 0.85}
+  BtnToggleActiveBg: {r: 0.76, g: 0.54, b: 0.1, a: 0.45}
+  TagReadyBg: {r: 0.063, g: 0.725, b: 0.506, a: 0.24}
+  TagDangerBg: {r: 0.863, g: 0.149, b: 0.149, a: 0.26}
+  TagControlBg: {r: 0.22, g: 0.741, b: 0.973, a: 0.24}

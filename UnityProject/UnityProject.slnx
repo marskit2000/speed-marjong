@@ -1,0 +1,8 @@
+﻿<Solution>
+  <Project Path="SpeedMahjong.Core.csproj" />
+  <Project Path="SpeedMahjong.Frontend.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="SpeedMahjong.Unity.csproj" />
+  <Project Path="SpeedMahjong.Frontend.Editor.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+</Solution>

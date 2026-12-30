@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Atlas_ClassicIvory
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings: []
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 0c67aab05ca1b4712a7f58ff3d22100d, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 8a9a3d1075fb34abdabafd294ded15c0: 21300000
+    - 65cb7440b92db4ae3b8cf465247ab89d: 21300000
+    - f4fca291aa66d4207bfe9bf92f2f935a: 21300000
+    - 52d0a5a2717b241bdb2f28744ad61056: 21300000
+    - 5d44ba44e96774c498bb8bf0b31f61c6: 21300000
+    - 365515f45c94a4f3ea8ce8271d911eff: 21300000
+    - 694890a578a014278b3a6129ff810d15: 21300000
+    - fa8aeca5c38434834a3bb8497f658a07: 21300000
+    - 349cb05675ad54913bbb58d633a17afd: 21300000
+    - f87a98663317a474a9a70bcfd3ed39f6: 21300000
+    - 27e8dfa64cd6e4e87919418332a79525: 21300000
+    - b4800647d5d0f480ba593676453b8cd8: 21300000
+    - a592f7676b1b54f3d932768b545a04bf: 21300000
+    - 19ffad879a53f40cc96e9e3302e837ab: 21300000
+    - 2ff4d797795fe43bfb6109d05afdbbde: 21300000
+    - 6adaf1c7595dc46e8904bef31daf592e: 21300000
+    - c25471d768d6646f580d795ccaaaee30: 21300000
+    - 9bcdd548857d14ef5adefcb0be474fa6: 21300000
+    - 04b15298f351b43ef816538c25bfa4a9: 21300000
+    - a3d36b987035146e6a41296bf7858f6c: 21300000
+    - d44e4f09ea3274001bbb85fbcb479531: 21300000
+    - 62e46e99d5d0d466ca13f7cc25714fdf: 21300000
+    - 4f4be2da655804a54b03b7b21c567a4f: 21300000
+    - 3e999bdabc6dd4426af01a2155d2073e: 21300000
+    - 9abda91bbc7ee497b84360c30467f1b1: 21300000
+    - 229113cc25454408cabf9819272a53e6: 21300000
+    - 196edc0d6e14344ca8ef6dce7bf43e6d: 21300000
+    - b838644dc173e425b9afc10c60e49a6d: 21300000
+    - 1c0ed6fd493ec4115b1e91565206ea6b: 21300000
+    - a9266b9e7f066460db024a9ca628e278: 21300000
+    - 8bc9895f929b146a9a3f8fd3d0e66b39: 21300000
+    - 2188478f9d7ef483ba8e11d1eb68e997: 21300000
+    - b46b15ef6353649cea0e6c0ecff8a416: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_RenderDataMap: {}
+  m_Tag: Atlas_ClassicIvory
+  m_IsVariant: 0
+  m_Guid: 2bb880a9a35114ba1a2bef383568b2e6

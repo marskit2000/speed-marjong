@@ -82,7 +82,11 @@ WebUI/                         # Standalone 9:16 portrait mobile WebUI (opens di
 ### Mandatory Engineering Rules
 1. **Maintain C# ↔ JS 1:1 Parity**: Any change to rules, deck, scoring, or AI must be applied to **both** `UnityScripts/Core/` and `WebUI/js/engine.js`.
 2. **Verify Zero-Sum & Rules**: After engine edits, run unit assertions (cross-suit Chow rejection, 2-faan min, bonus tile exclusion, Furiten) and a 200-round bot simulation confirming total score across all 4 players remains `400`.
-3. **Keep `UnityScripts/Core/` Pure C#**: Never add `UnityEngine` references inside `Core/`; keep all Unity APIs isolated in `UnityScripts/Unity/`.
+3. **Keep `UnityScripts/Core/` Pure C#**: Never add `UnityEngine` references inside `Core/`; enforced at compile time via `SpeedMahjong.Core.asmdef` (`noEngineReferences: true`). Keep all Unity APIs isolated in `UnityScripts/Unity/`.
+4. **Parallel Core vs. Unity Frontend Contract**:
+   - `UnityProject/` mounts `UnityScripts/` live as a local UPM package (`com.speedmahjong.core`, via `"file:../../UnityScripts"`). Never duplicate `UnityScripts/` into `UnityProject/Assets/`.
+   - Rule/logic/AI work owns `UnityScripts/Core/` + `WebUI/`; Unity frontend work owns `UnityProject/` (and Unity presentation scripts).
+   - Avoid renaming or removing existing public types, properties, methods, or events in `UnityScripts/Core/`; prefer additive changes, and note any new `TileKind`, `GamePhase`, or `ClaimActionType` here so the Unity UI stays in sync.
 
 ---
 

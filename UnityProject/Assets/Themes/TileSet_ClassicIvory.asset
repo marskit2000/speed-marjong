@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46074ac6d1008455885549638341203d, type: 3}
+  m_Name: TileSet_ClassicIvory
+  m_EditorClassIdentifier: SpeedMahjong.Frontend::SpeedMahjong.Frontend.TileSetSO
+  TileBodyNormal: {fileID: 21300000, guid: 9bcdd548857d14ef5adefcb0be474fa6, type: 3}
+  TileBodyBonus: {fileID: 21300000, guid: a3d36b987035146e6a41296bf7858f6c, type: 3}
+  TileBack: {fileID: 21300000, guid: 4f4be2da655804a54b03b7b21c567a4f, type: 3}
+  BonusBadge: {fileID: 21300000, guid: 694890a578a014278b3a6129ff810d15, type: 3}
+  FallbackFace: {fileID: 21300000, guid: 3e999bdabc6dd4426af01a2155d2073e, type: 3}
+  FaceSprites:
+  - {fileID: 21300000, guid: 8bc9895f929b146a9a3f8fd3d0e66b39, type: 3}
+  - {fileID: 21300000, guid: f87a98663317a474a9a70bcfd3ed39f6, type: 3}
+  - {fileID: 21300000, guid: 62e46e99d5d0d466ca13f7cc25714fdf, type: 3}
+  - {fileID: 21300000, guid: 365515f45c94a4f3ea8ce8271d911eff, type: 3}
+  - {fileID: 21300000, guid: 229113cc25454408cabf9819272a53e6, type: 3}
+  - {fileID: 21300000, guid: b46b15ef6353649cea0e6c0ecff8a416, type: 3}
+  - {fileID: 21300000, guid: 27e8dfa64cd6e4e87919418332a79525, type: 3}
+  - {fileID: 21300000, guid: 65cb7440b92db4ae3b8cf465247ab89d, type: 3}
+  - {fileID: 21300000, guid: b4800647d5d0f480ba593676453b8cd8, type: 3}
+  - {fileID: 21300000, guid: 196edc0d6e14344ca8ef6dce7bf43e6d, type: 3}
+  - {fileID: 21300000, guid: f4fca291aa66d4207bfe9bf92f2f935a, type: 3}
+  - {fileID: 21300000, guid: 5d44ba44e96774c498bb8bf0b31f61c6, type: 3}
+  - {fileID: 21300000, guid: b838644dc173e425b9afc10c60e49a6d, type: 3}
+  - {fileID: 21300000, guid: 6adaf1c7595dc46e8904bef31daf592e, type: 3}
+  - {fileID: 21300000, guid: 1c0ed6fd493ec4115b1e91565206ea6b, type: 3}
+  - {fileID: 21300000, guid: 19ffad879a53f40cc96e9e3302e837ab, type: 3}
+  - {fileID: 21300000, guid: 52d0a5a2717b241bdb2f28744ad61056, type: 3}
+  - {fileID: 21300000, guid: 8a9a3d1075fb34abdabafd294ded15c0, type: 3}
+  - {fileID: 21300000, guid: 04b15298f351b43ef816538c25bfa4a9, type: 3}
+  - {fileID: 21300000, guid: 2ff4d797795fe43bfb6109d05afdbbde, type: 3}
+  - {fileID: 21300000, guid: d44e4f09ea3274001bbb85fbcb479531, type: 3}
+  - {fileID: 21300000, guid: c25471d768d6646f580d795ccaaaee30, type: 3}
+  - {fileID: 21300000, guid: a9266b9e7f066460db024a9ca628e278, type: 3}
+  - {fileID: 21300000, guid: a592f7676b1b54f3d932768b545a04bf, type: 3}
+  - {fileID: 21300000, guid: 3e999bdabc6dd4426af01a2155d2073e, type: 3}
+  SeatWindFaceSprites:
+  - {fileID: 21300000, guid: 349cb05675ad54913bbb58d633a17afd, type: 3}
+  - {fileID: 21300000, guid: 2188478f9d7ef483ba8e11d1eb68e997, type: 3}
+  - {fileID: 21300000, guid: 9abda91bbc7ee497b84360c30467f1b1, type: 3}
+  - {fileID: 21300000, guid: fa8aeca5c38434834a3bb8497f658a07, type: 3}
+  SelectionOutlineColor: {r: 0.96, g: 0.78, b: 0.36, a: 1}
+  LatestDiscardOutlineColor: {r: 0.98, g: 0.82, b: 0.38, a: 1}
+  DisabledTint: {r: 0.84, g: 0.84, b: 0.84, a: 1}

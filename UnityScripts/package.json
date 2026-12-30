@@ -1,0 +1,7 @@
+{
+  "name": "com.speedmahjong.core",
+  "version": "1.0.0",
+  "displayName": "Speed Mahjong Core",
+  "description": "Pure C# Speed Mahjong rules engine, scoring, bot AI, and Unity MonoBehaviour bridge.",
+  "unity": "2021.3"
+}
