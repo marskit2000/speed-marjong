@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>速雀 Speed Mahjong — 4-Tile Strategic HK Mahjong</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="viewport-shell">
+    <main class="phone-stage" id="phoneStage" aria-label="Speed Mahjong 9:16 Portrait Table">
+      <!-- Top HUD Bar -->
+      <header class="hud-bar">
+        <div class="hud-left">
+          <div class="hud-pill hud-round" id="hudRound">R1 · 第1局</div>
+          <div class="hud-pill hud-wall" id="hudWall">牌山 76</div>
+        </div>
+
+        <div class="hud-bonus" id="hudBonus" title="Bonus Tile (寶牌): +1 Faan each after 2 real faan">
+          <span class="hud-bonus-label">寶牌<small>BONUS</small></span>
+          <div class="hud-bonus-tile" id="bonusTileSlot"></div>
+        </div>
+
+        <div class="hud-actions">
+          <button type="button" class="icon-btn" id="btnPeek" aria-pressed="false" title="Peek all hands (透視)">透視</button>
+          <button type="button" class="icon-btn" id="btnControlAll" aria-pressed="false" title="Control all 4 seats (操控四家)">四家</button>
+          <button type="button" class="icon-btn" id="btnRules" title="Rules & Faan Table (規則)">?</button>
+        </div>
+      </header>
+
+      <!-- Table Felt Arena -->
+      <section class="table-arena">
+        <!-- Top Seat (Seat 2 - Opposite) -->
+        <div class="seat seat-top" id="seat-2"></div>
+
+        <!-- Middle Arena: Left Seat | Center Discards & Hub | Right Seat -->
+        <div class="arena-middle">
+          <div class="seat seat-side seat-left" id="seat-3"></div>
+
+          <div class="table-center">
+            <div class="discard-zone discard-top" id="discards-2" aria-label="Top player discards"></div>
+            <div class="center-middle-row">
+              <div class="discard-zone discard-left" id="discards-3" aria-label="Left player discards"></div>
+
+              <div class="center-hub" id="centerHub">
+                <div class="hub-wind-ring" id="hubWind">東</div>
+                <div class="hub-status" id="hubStatus">開局換牌</div>
+                <div class="hub-sub" id="hubSub">1-Tile Swap</div>
+              </div>
+
+              <div class="discard-zone discard-right" id="discards-1" aria-label="Right player discards"></div>
+            </div>
+            <div class="discard-zone discard-bottom" id="discards-0" aria-label="Bottom player discards"></div>
+          </div>
+
+          <div class="seat seat-side seat-right" id="seat-1"></div>
+        </div>
+
+        <!-- Live Event & Swap Memory Strip -->
+        <div class="ticker-bar" aria-live="polite">
+          <span class="ticker-text" id="tickerText">歡迎來到 速雀 Speed Mahjong</span>
+          <button type="button" class="ticker-btn" id="btnLog">記錄 Log</button>
+        </div>
+      </section>
+
+      <!-- Contextual Action Bar -->
+      <section class="action-bar" id="actionBar" aria-label="Turn Actions"></section>
+
+      <!-- Bottom Player Dock (Seat 0, or controlled seat in All-4 Debug Mode) -->
+      <section class="player-dock" id="playerDock"></section>
+
+      <!-- Round Result Modal -->
+      <dialog class="modal-dialog" id="resultDialog" closedby="none">
+        <div class="modal-card">
+          <header class="modal-header">
+            <div>
+              <h2 class="modal-title" id="resultTitle">食糊！WIN!</h2>
+              <p class="modal-subtitle" id="resultSubtitle"></p>
+            </div>
+            <span class="faan-badge" id="resultFaanBadge"></span>
+          </header>
+
+          <div class="result-hand-area" id="resultHandArea"></div>
+          <ul class="faan-breakdown" id="resultBreakdown"></ul>
+          <div class="scoreboard-grid" id="resultScoreboard"></div>
+
+          <footer class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="btnNewMatchFromResult">新賽局 New Match</button>
+            <button type="button" class="btn btn-primary" id="btnNextRound">下一局 Next Round →</button>
+          </footer>
+        </div>
+      </dialog>
+
+      <!-- Rules & Scoring Quick Reference Modal -->
+      <dialog class="modal-dialog" id="rulesDialog" closedby="any">
+        <div class="modal-card modal-card--scroll">
+          <header class="modal-header">
+            <div>
+              <h2 class="modal-title">速雀規則 · Rules</h2>
+              <p class="modal-subtitle">100-Tile (2 Suits) Strategic 4-Tile HK Mahjong</p>
+            </div>
+            <button type="button" class="close-btn" id="btnCloseRules" aria-label="Close">✕</button>
+          </header>
+
+          <div class="rules-content">
+            <div class="rules-block">
+              <h3>核心玩法 Core Rules</h3>
+              <ul>
+                <li><strong>100 張牌 Deck</strong>：一至九索 (36) + 一至九筒 (36) + 四風 (16) + 三元牌 (12)，每款 4 張。</li>
+                <li><strong>胡牌目標 Win Goal</strong>：手牌 4 張，湊成 <strong>1 組面子 (同花色上/碰) + 1 對眼 = 5 張</strong>，無槓牌。</li>
+                <li><strong>開局換牌 Pre-Turn Swap</strong>：亮出 <strong>寶牌</strong> 後，四家同時揀 1 張交換（每局輪換左/對/右）。</li>
+                <li><strong>2 番起糊 2-Faan Min</strong>：必須有 ≥2 實番先可糊牌；<strong>寶牌</strong> 只在達標後疊加（8 番封頂）。</li>
+                <li><strong>振聽 / 過水 Furiten</strong>：自己打過嘅聽牌不可食出銃（仍可自摸）；棄糊過水鎖定至下輪摸牌。</li>
+                <li><strong>牌山與流局 Clock</strong>：活牌山 76 張；流局時無聽牌者向每名聽牌者付 <strong>1 分</strong>。</li>
+              </ul>
+            </div>
+
+            <div class="rules-block">
+              <h3>番數表 Faan Table (Max 8)</h3>
+              <table class="mini-table">
+                <thead><tr><th>牌型 Pattern</th><th>番 Faan</th></tr></thead>
+                <tbody>
+                  <tr><td>對對糊 Triplet Hand (Pung)</td><td>+1</td></tr>
+                  <tr><td>混一色 Half Flush (1 Suit + Honors)</td><td>+1</td></tr>
+                  <tr><td>清一色 Full Flush (1 Suit Only)</td><td>+3</td></tr>
+                  <tr><td>花幺九 Mixed Terminals (1/9/Honors)</td><td>+3</td></tr>
+                  <tr><td>字一色 All Honors</td><td>+5</td></tr>
+                  <tr><td>清幺九 Pure Terminals (1 & 9 only)</td><td>+5</td></tr>
+                  <tr><td>三元牌 / 門風 Dragon / Seat Wind Pung</td><td>+1</td></tr>
+                  <tr><td>門前清 Concealed / 自摸 Self-Draw / 海底 Last</td><td>+1 each</td></tr>
+                  <tr><td>寶牌 Bonus Tile <em>(after ≥2 real faan)</em></td><td>+1 each</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="rules-block">
+              <h3>計分表 Payouts (全銃 / 自摸)</h3>
+              <table class="mini-table">
+                <thead><tr><th>番 Faan</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+                <tbody>
+                  <tr><td>食糊 Discard</td><td>4</td><td>6</td><td>10</td><td>14</td><td>18</td><td>24</td><td>30</td></tr>
+                  <tr><td>自摸 Each Pays</td><td>2</td><td>3</td><td>5</td><td>7</td><td>9</td><td>12</td><td>15</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <footer class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="btnResetMatchInRules">重開新賽局 Reset Match</button>
+            <button type="button" class="btn btn-primary" id="btnDoneRules">明白 Got It</button>
+          </footer>
+        </div>
+      </dialog>
+
+      <!-- Action Log & Debug Modal -->
+      <dialog class="modal-dialog" id="logDialog" closedby="any">
+        <div class="modal-card modal-card--scroll">
+          <header class="modal-header">
+            <div>
+              <h2 class="modal-title">牌局記錄 · Action Log</h2>
+              <p class="modal-subtitle">Debug & Replay Inspection</p>
+            </div>
+            <button type="button" class="close-btn" id="btnCloseLog" aria-label="Close">✕</button>
+          </header>
+          <div class="debug-controls">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnStepBot">手動行一步 Bot Step</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnResetFromLog">重開新局 Reset</button>
+          </div>
+          <ol class="log-list" id="logList"></ol>
+        </div>
+      </dialog>
+    </main>
+  </div>
+
+  <script src="./js/engine.js"></script>
+  <script src="./js/tiles-svg.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
